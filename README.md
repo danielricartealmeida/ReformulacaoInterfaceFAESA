@@ -4,6 +4,24 @@ Protótipo acadêmico independente de Daniel Ricarte Almeida. A ideia é reduzir
 
 A marca FAESA foi extraída do rascunho do projeto no Canva e pertence à instituição. Este projeto não é um serviço oficial e não acessa sistemas da faculdade.
 
+## 📸 Demonstração da interface
+
+### Seleção de perfil
+
+![Seleção de perfil](screenshots/seleção.png)
+
+### Tela de login
+
+| Educador | Estudante |
+|:---:|:---:|
+| ![Login Educador](screenshots/loginEducador.png) | ![Login Estudante](screenshots/loginEstudante.png) |
+
+### Página inicial
+
+| Educador | Estudante |
+|:---:|:---:|
+| ![Home Educador](screenshots/homeEducador.png) | ![Home Estudante](screenshots/homeEstudante.png) |
+
 ## Como executar
 
 Extraia o ZIP e abra `index.html` no navegador. Funciona offline, sem instalar pacotes. Os campos de acesso são ilustrativos e não aceitam credenciais reais.
