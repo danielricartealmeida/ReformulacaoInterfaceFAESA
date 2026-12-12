@@ -3,8 +3,9 @@ const dialog = document.querySelector('dialog')
 const content = document.querySelector('#conteudo')
 const logo = '<img class="logo" src="assets/faesa.png" alt="FAESA Centro Universitário">'
 
-// Ícones vetoriais locais
+// Deixei os ícones aqui pq foi o que deu pra fazer kkkkkkkkk
 const paths = {
+  externo:'M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5',
   seta:'M4 12h16m-7-7 7 7-7 7',
   pessoa:'M4 21v-2a8 6 0 0 1 16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
   chave:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3m-4 5v2',
@@ -26,6 +27,8 @@ function icon(name) {
 const roles = ['Educador','Universitário']
 const names = ['Marina','Daniel']
 const courses = ['Redes de Computadores','Interface Humano-Computador','Arquitetura de Sistemas']
+// Os dois perfis leem a mesma lista. Criei uma tarefa como educador
+// É só trocar de perfil que ela aparece pro universitário. Se der F5, já era kkkkk
 const tasks = [
   {title:'Desenhar uma rede local', course:0, day:14, done:false},
   {title:'Apresentar o protótipo do AVA', course:1, day:16, done:false},
@@ -34,15 +37,18 @@ const tasks = [
 const notices = ['A apresentação dos protótipos será em 16 de dezembro. Reserve cinco minutos para demonstrar a navegação.']
 const messages = [{author:1, text:'Professora, posso apresentar o protótipo direto no navegador?'}, {author:0, text:'Pode sim, Daniel! Mostre também como ele funciona no celular.'}]
 let role = 1
-let screen = 'inicio'
+
 const unread = [false,true]
 const sections = ['Disciplinas','Avisos','Mensagens','Conquistas','Calendário','Atividades']
 const icons = ['livros','aviso','mensagem','medalha','agenda','tarefa']
+
+// Se eu escrever <html> numa atividade, quero ler isso na tela, sem virar uma tag.
 const escapeText = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const count = (n,one,many) => n + ' ' + (n === 1 ? one : many)
 
 function render(page) {
-  screen = page
+  app.classList.remove("collapsed")
+  document.body.classList.remove('drawer')
   document.body.classList.toggle('panel',page === 'painel')
   if (page === 'inicio') {
     app.innerHTML = `<section class="center">${logo}
@@ -66,17 +72,7 @@ function render(page) {
       <button class="link" data-action="ajuda">esqueci a senha</button>
       <button class="back" data-action="inicio">${icon('seta')} Trocar perfil</button></section>`
   } else {
-    const done = tasks.filter(t=>t.done).length
-    const pending = tasks.length - done
-    const hints = [count(courses.length,'disciplina','disciplinas'), count(notices.length,'publicação','publicações'),
-      'Conversa com '+names[1-role], role ? count(done,'entrega','entregas') : count(notices.length,'aviso publicado','avisos publicados'),
-      'Dezembro de 2026',role ? count(pending,'pendente','pendentes') : 'Gerenciar tarefas']
-    app.innerHTML = `<header>${logo}<nav>${['Notificações','Configurações','Sair'].map((name,i)=>`
-      <button class="${!i && unread[role]?'dot':''}" data-action="${['sino','config','inicio'][i]}" title="${name}" aria-label="${name}">${icon(['sino','ajustes','sair'][i])}</button>`).join('')}</nav></header>
-      <section class="dashboard"><div class="greeting">
-      <span class="avatar">${role?'DA':'MS'}</span><div><h1>Olá, ${names[role]}!</h1><p>O que vamos fazer hoje?</p></div></div>
-      <div class="grid">${sections.map((name,i)=>`
-        <button class="tile" data-action="secao" data-id="${i}">${icon(icons[i])}<span>${name}<small>${hints[i]}</small></span>${icon('seta')}</button>`).join('')}</div></section>`
+    mountPortal()
   }
   app.focus({preventScroll:true})
   window.scrollTo(0,0)
@@ -127,8 +123,7 @@ function openSection(i) {
     case 5:
       html = (role?'':editor('tarefa','Nova atividade de Redes · Prazo em 18/12','Criar atividade')) + taskList()
   }
-  show(sections[i],html)
-  if (i===2) dialog.scrollTop = dialog.scrollHeight
+  displayPage(sections[i],html)
 }
 
 document.addEventListener('click',event=>{
@@ -143,19 +138,28 @@ document.addEventListener('click',event=>{
       button.setAttribute('aria-pressed',String(reveal))
       document.querySelector('#senha').textContent = reveal?'demo2026':'••••••••'
       break
-    case 'sobre': show('Sobre o projeto','<p>Proposta independente de Daniel Ricarte Almeida para o AVA da FAESA. Este protótipo não é o portal oficial.</p><p>As contas são fictícias. Tudo fica nesta aba até você recarregar a página.</p>'); break
+    case 'sobre':
+      // Abro o GitHub em outra aba pra ninguém perder o que fez na demo.
+      show('Sobre o projeto', `
+        <p>Proposta independente de Daniel Ricarte para o Ambiente Virtual de Aprendizado da FAESA. Este protótipo não é o portal oficial. As contas são fictícias.</p>
+        <a class="projects" href="https://github.com/danielricartealmeida" target="_blank"
+           rel="noopener noreferrer" aria-label="Confira meus outros projetos no GitHub (abre em nova aba)">
+          Confira meus outros projetos no GitHub ${icon('externo')}
+        </a>`)
+      break
     case 'ajuda': show('Acesso de demonstração','<p>O perfil já está preenchido. Clique em “Entrar na demonstração” para continuar. Para recuperar uma conta real, procure o portal oficial da instituição.</p>'); break
     case 'fechar': dialog.close(); break
     case 'secao': openSection(id); break
-    case 'curso': show(courses[id],taskList(id)+'<button class="back" data-action="secao" data-id="0">Voltar às disciplinas</button>'); break
+    case 'curso': displayCourse(id); break
     case 'concluir':
       tasks[id].done = !tasks[id].done
       unread[0]=true
-      render(screen)
-      openSection(5)
-      content.querySelector('[data-id="'+id+'"]').focus()
+      const course = courses.indexOf(currentPage)
+      if(course < 0) openSection(5)
+      else displayCourse(course)
+      app.querySelector('[data-action=concluir][data-id="'+id+'"]').focus()
       break
-    case 'config': show('Configurações',`<label><input type="checkbox" id="tema" ${document.body.classList.contains('dark')?'checked':''}>Tema escuro</label><p>Atualize a página para reiniciar a demonstração.</p>`); break
+    case 'config': show('Configurações',`<label><input type="checkbox" id="tema" ${document.body.classList.contains('dark')?'checked':''}>Tema escuro</label><label><input type="checkbox" id="pausa" ${document.body.classList.contains('paused')?'checked':''}>Pausar efeitos visuais</label><p>Atualize a página para reiniciar a demonstração.</p>`); break
     case 'sino':
       unread[role]=false
       button.classList.remove('dot')
@@ -164,19 +168,21 @@ document.addEventListener('click',event=>{
   }
 })
 dialog.addEventListener('change',event=>{
+  if(event.target.id==='pausa') document.body.classList.toggle('paused',event.target.checked)
   if(event.target.id==='tema') document.body.classList.toggle('dark',event.target.checked)
 })
-dialog.addEventListener('submit',event=>{
+app.addEventListener('submit',event=>{
   event.preventDefault()
   const form = event.target
   const text = form.elements.texto.value.trim()
   if(!text) return form.elements.texto.focus()
   const type = form.dataset.type
+  if(type==='pedido') { requests.unshift(text); return service('Minhas Solicitações') }
   if(type==='mensagem') messages.push({author:role,text})
   if(type==='aviso') notices.unshift(text)
   if(type==='tarefa') tasks.unshift({title:text,course:0,day:18,done:false})
   unread[1-role]=true
-  render(screen)
   openSection({mensagem:2,aviso:1,tarefa:5}[type])
+  if(type==='mensagem') app.querySelector('textarea').focus()
 })
 render('inicio')

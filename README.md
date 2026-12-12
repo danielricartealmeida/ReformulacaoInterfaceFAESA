@@ -1,8 +1,10 @@
 # AVA FAESA • Proposta de interface
 
-Protótipo acadêmico independente de Daniel Ricarte Almeida. A ideia é reduzir o caminho até as tarefas mais frequentes do ambiente virtual de aprendizagem, com uma entrada por perfil e seis atalhos no painel.
+Sou o Daniel Ricarte Almeida e a ideia desse projeto veio de uma pergunta que me fiz usando o AVA da faculdade. **Quantos cliques eu preciso dar só pra descobrir o que tenho pra entregar?**
 
-A marca FAESA foi extraída do rascunho do projeto no Canva e pertence à instituição. Este projeto não é um serviço oficial e não acessa sistemas da faculdade.
+Rascunhei uma versão no Canva e resolvi testar a ideia com HTML, CSS e JavaScript puro. Coloquei as próximas entregas e o último aviso logo na página inicial. Também dá pra trocar entre os perfis de educador e universitário e ver a mesma atividade dos dois lados.
+
+É um projeto acadêmico independente. A marca FAESA pertence à instituição. A demonstração usa contas fictícias e não acessa o portal oficial.
 
 ## 📸 Demonstração da interface
 
@@ -22,28 +24,32 @@ A marca FAESA foi extraída do rascunho do projeto no Canva e pertence à instit
 |:---:|:---:|
 | ![Home Educador](screenshots/homeEducador.png) | ![Home Estudante](screenshots/homeEstudante.png) |
 
-## Como executar
+## Como rodar
 
-Extraia o ZIP e abra `index.html` no navegador. Funciona offline, sem instalar pacotes. Os campos de acesso são ilustrativos e não aceitam credenciais reais.
+Clone o repositório ou extraia o ZIP completo e abra `index.html` no navegador. A demo funciona offline e não precisa instalar nada. Só o link pro GitHub precisa de internet.
 
-## Roteiro para apresentar
+## Um teste que vale a pena fazer
 
-1. Entre como **Educador**. Abra **Atividades**, escreva uma proposta e clique em **Criar atividade**. O exemplo usa a disciplina Redes de Computadores e prazo fixo em 18/12/2026.
-2. Feche a janela e use o ícone **Sair** no canto superior direito. Entre como **Universitário** na mesma aba.
-3. Abra **Calendário** para verificar a data. Em **Atividades**, marque a nova tarefa como concluída.
-4. Confira o progresso em **Disciplinas**. Complete as pendências para liberar a conquista **Tudo em dia**.
-5. Experimente enviar uma mensagem e trocar de perfil. Em **Configurações**, alterne o tema.
+1. Entre como **Educador**, abra **Atividades** e crie uma tarefa de Redes de Computadores. Deixei o prazo fixo em 18/12/2026.
+2. Clique em **Sair** e entre como **Universitário** na mesma aba.
+3. Confira a tarefa em **Próximas entregas** ou no **Calendário**. Abra **Atividades** e marque a entrega como concluída.
+4. Veja o que mudou em **Disciplinas**. Se concluir todas as pendências, você libera a conquista **Tudo em dia**.
 
-A conversa, os avisos, as tarefas e o tema existem só na memória da aba. Recarregar restaura o cenário inicial. Não há autenticação, sincronização entre dispositivos ou envio de dados.
+Só não aperta F5 no meio do teste kkkkk. As tarefas, mensagens, anotações e preferências ficam na memória da aba. Recarregar a página reinicia a demonstração.
 
-## Organização
+## Onde mexer no código
 
-- `index.html` contém a estrutura principal e a janela de detalhes.
-- `style.css` define os temas, a composição geométrica e o layout responsivo.
-- `app.js` concentra os exemplos, a navegação e os eventos.
-- `assets/` guarda a marca e as ilustrações vetoriais dos perfis.
+- `index.html` reúne a estrutura da página, o rodapé e a janela de detalhes.
+- `style.css` controla os temas, o layout e as transições. Pra testar outra velocidade no menu, procure por `--rail-time` e `--fold-time`.
+- `app.js` cuida da escolha de perfil, das atividades, dos avisos e das mensagens.
+- `portal.js` monta o painel, filtra o menu lateral e controla a navegação entre as páginas.
+- `assets/` guarda a marca e as ilustrações.
+- `screenshots/` guarda as capturas usadas neste README.
 
 ## GitHub Pages
 
 Coloque os arquivos extraídos na raiz do repositório, mantendo a pasta `assets`. Em **Settings → Pages**, selecione **Deploy from a branch**, escolha a branch com o projeto e a pasta **/(root)**. Salve e aguarde a implantação.
 
+---
+
+[Confira meus outros projetos no GitHub ↗](https://github.com/danielricartealmeida)

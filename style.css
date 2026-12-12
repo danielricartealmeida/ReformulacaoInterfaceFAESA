@@ -1,17 +1,26 @@
 * { box-sizing:border-box }
 :root { --ink:#142743; --blue:#159bd5; --orange:#ff811d; --muted:#53647a; --paper:white; --soft:#f2f6fa; --line:#dfe7ef; --accent:#056ca7 }
+/* Queria que o menu respondesse na hora e freasse de leve no final. A curva faz essa parte. */
+:root {
+  --settle:cubic-bezier(.2,.78,.24,1);
+  --rail-time:320ms;
+  --fold-time:270ms;
+}
+html:has(.panel) {scrollbar-gutter:stable}
 body { margin:0; min-height:100svh; display:flex; flex-direction:column; color:var(--ink); background:var(--paper); font:17px/1.5 "Segoe UI",Arial,sans-serif }
 button,input,textarea { font:inherit; color:inherit }
-button { background:none; border:0; cursor:pointer; font-weight:600; border-radius:12px; transition:transform .2s,background-color .2s }
+button { background:none; border:0; cursor:pointer; font-weight:600; border-radius:12px; transition:transform 240ms var(--settle),scale 220ms var(--settle),background-color 155ms,color 155ms,border-color 180ms }
+body:not(.paused) button:active {scale:.978;transition-duration:75ms}
+body:not(.paused) :is(.tile,.role):active {scale:.985}
 button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #7344ef; outline-offset:4px }
 main { grid-template-columns:minmax(0,1fr); flex:1; display:grid; place-items:center; padding:76px 18px 28px; outline:none }
 .decor { position:absolute; inset:0 0 auto; height:min(70vh,46vw); z-index:-1; overflow:hidden }
 .decor div { position:absolute; inset:0 auto 0 0; width:44%; background:linear-gradient(130deg,#098dcc,#24b4e6); clip-path:polygon(0 0,100% 0,0 100%) }
 .decor div+div { left:auto; right:0; width:34%; height:86%; background:linear-gradient(45deg,#ffab35,#ff7310); clip-path:polygon(0 0,100% 0,100% 100%) }
-.decor div:before,.decor div:after { content:""; position:absolute; width:36%; aspect-ratio:1; border:2px solid #ffffffad; top:-9%; left:-9%; transform:rotate(18deg) }
-.decor div:after { transform:rotate(-18deg); top:-16%; left:-5% }
-.decor div+div:before { left:64%; transform:rotate(4deg) }
-.decor div+div:after { left:74%; transform:rotate(-33deg); top:-12% }
+.decor i:before,.decor i:after { content:""; position:absolute; width:36%; aspect-ratio:1; border:2px solid #ffffffad; top:-9%; left:-9%; transform:rotate(18deg) }
+.decor i:after { transform:rotate(-18deg); top:-16%; left:-5% }
+.decor div+div i:before { left:64%; transform:rotate(4deg) }
+.decor div+div i:after { left:74%; transform:rotate(-33deg); top:-12% }
 .center { text-align:center; width:min(100%,540px) }
 .logo { display:block; width:212px; margin:0 auto 38px }
 h1,h2,h3,p { margin:0 }
@@ -24,8 +33,8 @@ p { color:var(--muted); margin-top:7px }
 .role img { width:80%; max-width:180px }
 .role span { display:flex; align-items:center; gap:12px }
 .role svg { background:#ffffff36; border-radius:50%; padding:5px; width:29px; height:29px }
-.role:hover,.tile:hover { transform:translateY(-5px) }
-.role:active,.tile:active { transform:translateY(3px) }
+.role:hover { transform:translateY(-5px) }
+.role:active { transform:translateY(3px) }
 footer { padding:14px 0 22px; text-align:center }
 footer button { color:var(--muted); font-size:14px; font-weight:500; padding:6px }
 footer span { display:inline-grid; place-items:center; border:1.5px solid; border-radius:100%; width:16px; height:16px; line-height:1; margin-right:4px; font-size:12px; font-weight:bold }
@@ -45,24 +54,21 @@ small { font-size:14px; color:var(--muted); display:block }
 .back svg { transform:rotate(180deg); margin-right:6px }
 .panel { background:var(--soft) }
 .panel .decor { display:none }
-.panel main { place-items:stretch; width:100%; padding:0; display:block }
-header { display:flex; align-items:center; justify-content:space-between; padding:12px max(4%,calc((100% - 980px)/2)); background:var(--paper); border-bottom:4px solid var(--blue) }
-header .logo { margin:0; width:132px }
-nav { display:flex; gap:6px }
-nav button,.close { padding:10px; position:relative }
-nav button:hover,.close:hover { background:var(--soft) }
-.dot:after { content:""; width:9px; height:9px; border-radius:50%; background:#fe6721; position:absolute; top:7px; right:8px }
-.dashboard { max-width:1020px; padding:clamp(25px,6vh,64px) 20px; margin:auto }
-.greeting { display:flex; gap:18px; align-items:center; margin-bottom:32px }
-.greeting h1 { font-size:38px }
-.avatar { border-radius:50%; background:var(--ink); color:var(--paper); padding:18px; font-size:23px; font-weight:bold }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:20px }
-.tile { display:flex; gap:18px; align-items:center; padding:clamp(20px,4vh,42px) 6%; border-radius:20px; text-align:left; background:#087fbf; color:white; box-shadow:0 4px #075b91; font-size:24px }
-.tile>svg:first-child { background:#ffffff26; width:64px; height:64px; padding:13px; border-radius:18px }
-.tile>svg:last-child { margin-left:auto }
-.tile small { color:white; font-weight:400; margin-top:3px }
 dialog { width:min(92%,510px); color:inherit; background:var(--paper); border:none; padding:30px; border-radius:22px; max-height:85svh; overflow-wrap:anywhere }
 dialog::backdrop { background:#0819328c }
+.projects {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:20px;padding:12px 16px;max-width:100%;border-radius:12px;
+  font-size:15px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;
+  color:white;background:var(--accent);
+  transition:filter 160ms,scale 220ms var(--settle);
+}
+.projects svg {width:18px;height:18px}
+.projects:hover {filter:brightness(1.1)}
+.projects:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.paused) .projects:active {scale:.985;transition-duration:75ms}
+}
 .close { float:right; font-size:30px; line-height:24px }
 h2 { margin:3px 46px 24px 0; line-height:1.25 }
 article,form { background:var(--soft); padding:16px; border-radius:13px; margin-top:12px }
@@ -82,19 +88,208 @@ progress { width:100%; accent-color:var(--accent) }
   .role span { gap:5px }
   .role svg { display:none }
   .grid { grid-template-columns:1fr; gap:14px }
-  .tile { padding:16px; font-size:20px; gap:12px }
-  .tile>svg:first-child { width:50px; height:50px; padding:9px }
-  header .logo { width:102px }
-  nav { gap:0 }
-  nav button { padding:8px }
-  .greeting { gap:12px; margin-bottom:23px }
-  .greeting h1 { font-size:28px }
-  .greeting p { font-size:15px }
-  .avatar { padding:13px; font-size:18px }
-  dialog { padding:20px }
 }
-@media(prefers-reduced-motion:reduce) { button { transition:none } }
-
-
-
-
+[hidden] {display:none!important}
+/* Quero a sombra nos triângulos, não no retângulo em volta deles. Por isso usei drop-shadow aqui. */
+.decor { overflow:visible; filter:drop-shadow(0 4px 2px #152b411c) drop-shadow(0 12px 13px #0e35562e); pointer-events:none }
+.decor i { position:absolute; inset:0; overflow:hidden }
+.decor i:before {animation:flutuar 14s ease-in-out infinite alternate}
+.decor i:after {animation:flutuar 18s -6s ease-in-out infinite alternate-reverse}
+.decor div+div i:before {animation-delay:-8s}
+.decor div+div i:after {animation-duration:12s}
+@keyframes flutuar {
+  from {translate:-3% -2%;rotate:-7deg}
+  to {translate:5% 8%;rotate:12deg}
+}
+.paused .decor i:before,.paused .decor i:after {animation-play-state:paused}
+.role,.tile {position:relative;isolation:isolate;overflow:hidden}
+.role:before,.tile:before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(170px circle at var(--x,50%) var(--y,50%),var(--glow,#ffffff45),transparent);
+  opacity:0;transition:opacity .22s
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  body:not(.paused) :is(.role,.tile):hover:before {opacity:1}
+  body:not(.paused) .tile:hover {transform:translateY(-2px);border-color:var(--tone)}
+  body:not(.paused) .tile:hover>svg {translate:3px;color:var(--tone)}
+}
+/* Navegação */
+.panel {--rail:250px;--top:76px;--brand:#006baa;font-size:16px}
+.dark.panel {--brand:#72ceff}
+.panel main {display:block;padding:0;place-items:stretch;width:100%}
+header,aside,#profile>div {background:var(--paper)}
+header {display:flex;align-items:center;position:sticky;top:0;z-index:5;gap:7px;padding:0 3vw 0 18px;height:var(--top);border-bottom:1px solid var(--line)}
+header button {padding:10px;cursor:pointer;position:relative;border-radius:8px}
+header button:hover,aside button:hover,.row:hover {background:var(--soft)}
+.brand .logo {width:118px;margin:0}
+.brandText {font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:20px;margin-left:4px}
+header [data-action=sino] {margin-left:auto}
+.dot:after {content:'';position:absolute;top:7px;right:9px;width:8px;height:8px;background:#fa7523;border-radius:50%;border:2px solid var(--paper)}
+#profile {position:relative;margin-left:5px}
+#profile button,aside button {display:flex;align-items:center;gap:12px;text-align:left;font-size:15px}
+#profile .trigger {font-weight:650;padding:6px 9px;line-height:1.35}
+#profile small {font-weight:400;font-size:13px}
+#profile b {display:grid;place-items:center;background:#d9effc;color:#075b90;width:40px;height:40px;border-radius:50%}
+.trigger svg:last-child {margin-left:auto;width:16px;transition:transform var(--fold-time) var(--settle)}
+.trigger[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+#profile>div {position:absolute;top:calc(100% + 8px);right:0;width:min(270px,92vw);padding:8px;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 26px #10274923}
+#account button {width:100%;padding:12px;font-weight:500}
+#account {
+  transform-origin:calc(100% - 30px) top;
+  transform:translateY(-6px) scale(.96);
+  opacity:0;visibility:hidden;
+  transition:opacity 130ms,transform 170ms var(--settle),visibility 170ms;
+}
+#profile .trigger[aria-expanded=true]+#account {
+  visibility:visible;opacity:1;transform:none;
+  transition-duration:170ms,250ms,0s;
+}
+aside {position:fixed;inset:var(--top) auto 0 0;z-index:4;width:var(--rail);border-right:1px solid var(--line);overflow:auto;padding:24px 14px;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
+aside {
+  scrollbar-gutter:stable;
+  scrollbar-width:thin;
+  transition:transform var(--rail-time) var(--settle),visibility 0s;
+}
+aside[inert] {transform:translateX(-100%);visibility:hidden;transition-delay:0s,var(--rail-time)}
+#shade {display:none}
+@media (min-width:901px) {
+  .panel #page,.panel footer {transition:margin-left var(--rail-time) var(--settle)}
+}
+.collapsed #page {margin-left:0}
+.search {display:flex;align-items:center;padding:0 11px;gap:8px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:9px}
+.search input {color:var(--ink);font-size:14px;margin:0;background:none;flex:1;min-width:0;padding:10px 0;border:0}
+.search input::placeholder {color:var(--muted)}
+aside button {padding:11px 12px;width:100%;font-weight:500;border-radius:8px;margin:1px 0}
+aside svg,#account button svg {width:20px;height:20px;stroke-width:1.7}
+aside hr {border:0;border-top:1px solid var(--line);margin:14px 10px}
+/* Por que 1fr? A busca muda a quantidade de itens. Assim o menu cresce só o que precisa. */
+.fold {
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows var(--fold-time) var(--settle),opacity 140ms ease-out;
+}
+.fold>div {min-height:0;overflow:hidden}
+.fold:not([inert]) {grid-template-rows:1fr;opacity:1;transition-duration:var(--fold-time),210ms}
+.fold button {padding:9px 0 9px 44px;font-size:14px}
+.fold button:focus-visible {outline-offset:-3px}
+aside button[aria-current],aside .trigger[aria-expanded=true] {color:var(--brand)}
+aside .trigger {font-weight:600}
+aside button[aria-current] {background:#139edf1c;font-weight:650}
+.exit {margin-top:auto}
+#empty {padding:12px}
+/* Painel */
+#page {position:relative;margin-left:var(--rail);outline:none;padding:30px clamp(20px,3.7vw,70px) 10px;overflow-wrap:anywhere}
+.view>* {max-width:1180px;margin-inline:auto}
+.outgoing {position:absolute;inset:0;overflow:clip;padding:inherit;pointer-events:none}
+.panel footer {margin-left:var(--rail);margin-top:18px}
+.panel:has(.collapsed) footer {margin-left:0}
+.hero {background:linear-gradient(115deg,#063d79,#076cbc 65%,#039ad7);border-radius:16px;display:flex;justify-content:space-between;align-items:center;padding:0 3% 0 4%;color:white;overflow:hidden;position:relative}
+.hero div {padding:30px 0;z-index:1}
+.hero strong {font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#c3edff}
+.hero h1 {font-size:clamp(34px,3vw,46px);margin-top:9px}
+.hero p {color:white;font-size:17px;margin-top:6px}
+.hero img {width:44%;max-width:420px;align-self:end}
+#page h2 {font-size:22px;letter-spacing:-.6px;margin:24px auto 14px}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile,.summary section,.inner article,.inner form {background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #18335506}
+.tile {--tone:#006eb6;display:flex;align-items:center;gap:15px;font-size:19px;letter-spacing:-.35px;text-align:left;font-weight:700;padding:23px 6%;--glow:color-mix(in srgb,var(--tone) 19%,transparent)}
+.tile:nth-child(2),.tile:nth-child(4) {--tone:#c85800}
+.tile:nth-child(3),.tile:nth-child(5) {--tone:#008077}
+.tile i {display:grid;place-items:center;width:52px;height:52px;flex:none;background:color-mix(in srgb,var(--tone) 11%,white);color:var(--tone);border-radius:13px}
+.tile i svg {width:28px;height:28px}
+.tile>svg,.row>svg {margin-left:auto;width:19px;color:var(--muted);transition:translate .2s}
+.tile small,.row small {font-size:14px;letter-spacing:0;font-weight:400;margin-top:2px}
+.summary {display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:26px}
+.summary section {padding:21px 26px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#page .summary h2 {margin:0 0 12px;font-size:20px}
+.summary .link {margin-top:auto;padding-top:14px}
+.summary p {font-size:15px;line-height:1.65;white-space:pre-wrap}
+.summary strong {font-size:15px;margin-top:10px}
+.row {display:flex;text-align:left;gap:15px;align-items:center;width:100%;font-size:15px;padding:9px 0;border-radius:0}
+.row+.row {border-top:1px solid var(--line)}
+time {background:var(--soft);border-radius:8px;line-height:1.12;padding:6px 10px;color:var(--brand);text-align:center;font-size:19px;font-weight:bold}
+.row time small {font-size:10px;font-weight:bold;color:inherit}
+#page .inner {max-width:850px}
+.inner h1 {font-size:34px;letter-spacing:-1px;margin:15px 0 26px}
+.inner article,.inner form {padding:22px;margin:14px 0}
+.inner .primary {margin-top:12px;width:auto;font-size:15px;padding:10px 16px;border-radius:8px}
+textarea {resize:vertical}
+.inner [data-page]:not(.link) {display:flex;align-items:center;gap:10px;color:var(--brand);text-align:left;padding:6px 0}
+.inner [data-page]:hover {text-decoration:underline}
+.inner article>svg {color:var(--brand);margin-right:8px}
+.qr {width:210px;display:block;margin-top:22px}
+.student {width:min(100%,420px);padding:32px;border-radius:14px;background:linear-gradient(135deg,#074780,#05649c);color:white;border-bottom:8px solid var(--orange)}
+.student strong {font-size:13px}
+dialog label {display:block;margin:14px 0}
+@media(max-width:1220px) {
+  .panel {--rail:226px}
+  #page {padding:24px}
+  .grid {gap:12px}
+  .tile {gap:10px;font-size:17px;padding:18px 12px}
+  .tile i {width:42px;height:42px}
+  .tile i svg {width:24px}
+  .tile small {font-size:13px}
+  .tile>svg {display:none}
+}
+@media(max-width:900px) {
+  .panel {--rail:0px;--top:66px}
+  .brandText {display:none}
+  aside {width:min(310px,87%)}
+  #shade {
+    display:block;position:fixed;z-index:3;inset:var(--top) 0 0 0;
+    background:#06152a70;border-radius:0;opacity:0;visibility:hidden;
+    transition:opacity 220ms ease,visibility 220ms;pointer-events:none;
+  }
+  .drawer #shade {opacity:1;visibility:visible;pointer-events:auto}
+  body:not(.paused) #shade:active {scale:1}
+  .drawer {overflow:hidden}
+  .hero div {padding:22px 0}
+  .hero p {font-size:15px}
+}
+@media(max-width:740px) {
+  .summary {grid-template-columns:1fr}
+  .grid {grid-template-columns:1fr 1fr}
+  #profile span {display:none}
+  .hero img {width:37%}
+  .hero strong {font-size:10px;letter-spacing:.8px}
+  .hero h1 {font-size:30px}
+  #page {padding:16px}
+}
+@media(max-width:540px) {
+  header {padding:0 8px;gap:1px}
+  header button,#profile .trigger {padding:7px}
+  #profile .trigger>svg {display:none}
+  #profile b {width:34px;height:34px}
+  .brand .logo {width:90px}
+  .hero {padding:0 16px}
+  .hero img {width:45%;position:absolute;right:-4%;bottom:4%}
+  .hero div {width:69%}
+  .hero p {max-width:90%;font-size:14px}
+  .tile {display:block;padding:14px;font-size:16px}
+  .tile i {margin-bottom:10px;width:36px;height:36px;border-radius:9px}
+  .tile>svg {display:block;position:absolute;top:20px;right:14px}
+  .tile small {font-size:12px}
+  .summary section,.inner article,.inner form {padding:16px}
+  #page .inner h1 {font-size:27px}
+  .row small {font-size:12px}
+  #page h2 {margin-top:18px;font-size:19px}
+}
+/* O navegador já cuida do Esc. Aqui só suavizo a entrada e a saída da janela. */
+@supports (transition-behavior:allow-discrete) {
+  dialog,dialog::backdrop {
+    opacity:0;
+    transition:opacity 160ms,transform 210ms var(--settle),display 210ms allow-discrete,overlay 210ms allow-discrete;
+  }
+  dialog {transform:translateY(9px) scale(.975)}
+  dialog[open],dialog[open]::backdrop {opacity:1;transform:none}
+  @starting-style {
+    dialog[open],dialog[open]::backdrop {opacity:0}
+    dialog[open] {transform:translateY(9px) scale(.975)}
+  }
+}
+.paused *,.paused *::before,.paused *::after,.paused dialog::backdrop {transition:none!important}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after,dialog::backdrop {animation:none!important;transition:none!important}
+  body:not(.paused) button:active {scale:none!important}
+  .role:hover,.role:active {transform:none}
+}
+.paused .role:hover,.paused .role:active {transform:none}
