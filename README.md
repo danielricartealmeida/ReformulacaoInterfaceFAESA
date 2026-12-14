@@ -1,6 +1,6 @@
 # AVA FAESA • Proposta de interface
 
-Sou o Daniel Ricarte Almeida e a ideia desse projeto veio de uma pergunta que me fiz usando o AVA da faculdade. **Quantos cliques eu preciso dar só pra descobrir o que tenho pra entregar?**
+Sou o Daniel Ricarte e a ideia desse projeto veio de uma pergunta que me fiz usando o AVA da faculdade. **Quantos cliques eu preciso dar só pra descobrir o que tenho pra entregar?**
 
 Rascunhei uma versão no Canva e resolvi testar a ideia com HTML, CSS e JavaScript puro. Coloquei as próximas entregas e o último aviso logo na página inicial. Também dá pra trocar entre os perfis de educador e universitário e ver a mesma atividade dos dois lados.
 
