@@ -6,6 +6,22 @@ Rascunhei uma versão no Canva e resolvi testar a ideia com HTML, CSS e JavaScri
 
 É um projeto acadêmico independente. A marca FAESA pertence à instituição. A demonstração usa contas fictícias e não acessa o portal oficial.
 
+## Antes e depois
+
+O protótipo reúne próximas entregas, avisos e atalhos no painel do estudante.
+
+### Painel do estudante
+
+| AVA atual | Redesign proposto |
+|:---:|:---:|
+| ![Painel atual do estudante no AVA](screenshots/homeEstudanteAntiga.png) | ![Painel do estudante no protótipo](screenshots/homeEstudante.png) |
+
+### Tela de login
+
+| AVA atual | Redesign proposto |
+|:---:|:---:|
+| ![Tela de login atual do AVA](screenshots/loginAntigo.png) | ![Tela de entrada do estudante no protótipo](screenshots/loginEstudante.png) |
+
 ## 📸 Demonstração da interface
 
 ### Seleção de perfil
